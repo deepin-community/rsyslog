@@ -10,6 +10,10 @@ rsyslog (8.2406.0-1deepin8) unstable; urgency=medium
     JSON field values   Upstream:
     https://github.com/rsyslog/rsyslog/commit/91985b65148363d5560c99fa9a
     f57d2824cce444
+  * fix(cve): CVE-2026-132145 (medium) - omdtls: verify DTLS server
+    identity for name and fingerprint modes   Upstream:
+    https://github.com/rsyslog/rsyslog/commit/be4ff24ea1c6f362bca0e45366
+    a205aeaba88eef
 
  -- deepin-ci-robot <packages@deepin.org>  Wed, 23 Sep 2026 15:47:04 +0800
 

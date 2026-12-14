@@ -7,3 +7,4 @@ Disable-imfile-logrotate-async-test.patch
 CVE-2026-78002.patch
 CVE-2026-61548.patch
 CVE-2026-129839.patch
+CVE-2026-132145.patch
