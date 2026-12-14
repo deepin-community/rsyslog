@@ -40,6 +40,10 @@ rsyslog (8.2406.0-1deepin8) unstable; urgency=medium
     accumulation (CVE-2026-129831)   Upstream:
     https://github.com/rsyslog/rsyslog/commit/c0e524c501a4c6e536807596a8
     7848be163fba7b
+  * fix(cve): CVE-2026-129838 (low) - imuxsock: escape plain trusted
+    annotations   Upstream:
+    https://github.com/rsyslog/rsyslog/commit/b78142961aa7204b1ac49cd406
+    c509ecbd6e2047
 
  -- deepin-ci-robot <packages@deepin.org>  Wed, 23 Sep 2026 15:47:04 +0800
 
