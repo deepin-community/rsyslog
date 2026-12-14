@@ -36,6 +36,10 @@ rsyslog (8.2406.0-1deepin8) unstable; urgency=medium
     backslash-aware SQL templates   Upstream:
     https://github.com/rsyslog/rsyslog/commit/762b6b068137dc9265aec6331c
     af3e9c50273eff
+  * fix(cve): CVE-2026-129831 (unknown) - imuxsock: bound PRI digit
+    accumulation (CVE-2026-129831)   Upstream:
+    https://github.com/rsyslog/rsyslog/commit/c0e524c501a4c6e536807596a8
+    7848be163fba7b
 
  -- deepin-ci-robot <packages@deepin.org>  Wed, 23 Sep 2026 15:47:04 +0800
 
