@@ -24,6 +24,11 @@ rsyslog (8.2406.0-1deepin8) unstable; urgency=medium
     d64d197538fe5b,https://github.com/rsyslog/rsyslog/commit/fc9a1e91dca
     078ac809a766744df0991925a990e,https://github.com/rsyslog/rsyslog/com
     mit/3e55c09d60d93a31516496567471f23ff810087c
+  * fix(cve): CVE-2026-146719 (medium) - imuxsock: close received
+    SCM_RIGHTS descriptors   Upstream:
+    https://github.com/rsyslog/rsyslog/commit/ddbb1a84a547f08814d694e1e7
+    5fd7d775df25f4,https://github.com/rsyslog/rsyslog/commit/ad041696252
+    e70f4ef96141219aebdbfc4baf222
 
  -- deepin-ci-robot <packages@deepin.org>  Wed, 23 Sep 2026 15:47:04 +0800
 
