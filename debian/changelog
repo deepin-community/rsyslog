@@ -32,6 +32,10 @@ rsyslog (8.2406.0-1deepin8) unstable; urgency=medium
   * fix(cve): CVE-2026-129835 (unknown) - imdtls: harden permittedpeer
     verification for DTLS clients   Upstream:
     https://github.com/rsyslog/rsyslog/pull/8022
+  * fix(cve): CVE-2026-93404 (unknown) - omclickhouse: require
+    backslash-aware SQL templates   Upstream:
+    https://github.com/rsyslog/rsyslog/commit/762b6b068137dc9265aec6331c
+    af3e9c50273eff
 
  -- deepin-ci-robot <packages@deepin.org>  Wed, 23 Sep 2026 15:47:04 +0800
 
