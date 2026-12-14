@@ -44,6 +44,10 @@ rsyslog (8.2406.0-1deepin8) unstable; urgency=medium
     annotations   Upstream:
     https://github.com/rsyslog/rsyslog/commit/b78142961aa7204b1ac49cd406
     c509ecbd6e2047
+  * fix(cve): CVE-2026-146722 (low) - imjournal: escape control
+    characters in journal tags   Upstream:
+    https://github.com/rsyslog/rsyslog/commit/46bebb16b659bd571bd564c79a
+    d72f401e46b9f5
 
  -- deepin-ci-robot <packages@deepin.org>  Wed, 23 Sep 2026 15:47:04 +0800
 
