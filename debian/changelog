@@ -18,6 +18,12 @@ rsyslog (8.2406.0-1deepin8) unstable; urgency=medium
     underwrite   Upstream:
     https://github.com/rsyslog/rsyslog/commit/4922c251bdcff06e55033d48a3
     2f0267dfc40f8e.patch
+  * fix(cve): CVE-2026-129829 (medium) - imuxsock: bound system
+    timestamp rewrite to parsed input   Upstream:
+    https://github.com/rsyslog/rsyslog/commit/02c74f59737094e7ecc55f7df8
+    d64d197538fe5b,https://github.com/rsyslog/rsyslog/commit/fc9a1e91dca
+    078ac809a766744df0991925a990e,https://github.com/rsyslog/rsyslog/com
+    mit/3e55c09d60d93a31516496567471f23ff810087c
 
  -- deepin-ci-robot <packages@deepin.org>  Wed, 23 Sep 2026 15:47:04 +0800
 
