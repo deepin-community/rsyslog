@@ -48,6 +48,10 @@ rsyslog (8.2406.0-1deepin8) unstable; urgency=medium
     characters in journal tags   Upstream:
     https://github.com/rsyslog/rsyslog/commit/46bebb16b659bd571bd564c79a
     d72f401e46b9f5
+  * fix(cve): CVE-2026-146723 (low) - imklog: use only the leading PRI
+    of a kernel log line   Upstream:
+    https://github.com/rsyslog/rsyslog/commit/3af31bcda96a588bdbd8db4381
+    49b852103490fe
 
  -- deepin-ci-robot <packages@deepin.org>  Wed, 23 Sep 2026 15:47:04 +0800
 
