@@ -29,6 +29,9 @@ rsyslog (8.2406.0-1deepin8) unstable; urgency=medium
     https://github.com/rsyslog/rsyslog/commit/ddbb1a84a547f08814d694e1e7
     5fd7d775df25f4,https://github.com/rsyslog/rsyslog/commit/ad041696252
     e70f4ef96141219aebdbfc4baf222
+  * fix(cve): CVE-2026-129835 (unknown) - imdtls: harden permittedpeer
+    verification for DTLS clients   Upstream:
+    https://github.com/rsyslog/rsyslog/pull/8022
 
  -- deepin-ci-robot <packages@deepin.org>  Wed, 23 Sep 2026 15:47:04 +0800
 
