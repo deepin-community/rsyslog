@@ -60,6 +60,9 @@ rsyslog (8.2406.0-1deepin8) unstable; urgency=medium
     IPv4 address groups   Upstream:
     https://github.com/rsyslog/rsyslog/commit/4d9c2e6130505c2f938188d3f8
     124f3d5eb65513
+  * fix(cve): CVE-2026-129837 (high) - Fix weekday formatting for low-
+    year timestamps   Upstream:
+    https://github.com/rsyslog/rsyslog/pull/8019.patch
 
  -- deepin-ci-robot <packages@deepin.org>  Wed, 23 Sep 2026 15:47:04 +0800
 
