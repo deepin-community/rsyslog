@@ -52,6 +52,10 @@ rsyslog (8.2406.0-1deepin8) unstable; urgency=medium
     of a kernel log line   Upstream:
     https://github.com/rsyslog/rsyslog/commit/3af31bcda96a588bdbd8db4381
     49b852103490fe
+  * fix(cve): CVE-2026-146724 (low) - imklog: escape control characters
+    in kernel messages   Upstream:
+    https://github.com/rsyslog/rsyslog/commit/4e49fc9a94f5cf41d1a3069bdf
+    26a57d215d5e51
 
  -- deepin-ci-robot <packages@deepin.org>  Wed, 23 Sep 2026 15:47:04 +0800
 
