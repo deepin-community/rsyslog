@@ -63,6 +63,10 @@ rsyslog (8.2406.0-1deepin8) unstable; urgency=medium
   * fix(cve): CVE-2026-129837 (high) - Fix weekday formatting for low-
     year timestamps   Upstream:
     https://github.com/rsyslog/rsyslog/pull/8019.patch
+  * fix(cve): CVE-2026-146721 (medium) - imjournal: bound the size of
+    journal-derived fields   Upstream:
+    https://github.com/rsyslog/rsyslog/commit/9248349d8d3d270ff0b51a4a03
+    5ccff1c89bbf83.patch
 
  -- deepin-ci-robot <packages@deepin.org>  Wed, 23 Sep 2026 15:47:04 +0800
 
