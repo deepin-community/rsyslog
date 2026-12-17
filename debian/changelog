@@ -1,11 +1,10 @@
-rsyslog (8.2406.0-1deepin8) unstable; urgency=medium
+rsyslog (8.2406.0-1deepin9) unstable; urgency=medium
 
-  * fix(cve): CVE-2026-61548 (unknown) - fix: mmpstrucdata - prevent
-    buffer overflow and add size limits   Upstream:
-    https://github.com/rsyslog/rsyslog/pull/6991.patch
-  * fix(cve): CVE-2026-93403 - mmpstrucdata: support custom SD
-    containers   Upstream:
-    https://github.com/rsyslog/rsyslog/pull/6991.patch
+  * fix(cve): CVE-2026-93402 (unknown) - imdtls: reject clients that
+    fail peer verification   Upstream:
+    https://github.com/rsyslog/rsyslog/commit/ef9f77d709640ceb3d5e781180
+    81a291f9e373c5,https://github.com/rsyslog/rsyslog/commit/7847bd5392c
+    b018646afc8f267aedfb5d51df1f9
   * fix(cve): CVE-2026-129839 (medium) - template: escape all-special
     JSON field values   Upstream:
     https://github.com/rsyslog/rsyslog/commit/91985b65148363d5560c99fa9a
@@ -67,6 +66,17 @@ rsyslog (8.2406.0-1deepin8) unstable; urgency=medium
     journal-derived fields   Upstream:
     https://github.com/rsyslog/rsyslog/commit/9248349d8d3d270ff0b51a4a03
     5ccff1c89bbf83.patch
+
+ -- deepin-ci-robot <packages@deepin.org>  Thu, 17 Dec 2026 14:30:00 +0800
+
+rsyslog (8.2406.0-1deepin8) unstable; urgency=medium
+
+  * fix(cve): CVE-2026-61548 (unknown) - fix: mmpstrucdata - prevent
+    buffer overflow and add size limits   Upstream:
+    https://github.com/rsyslog/rsyslog/pull/6991.patch
+  * fix(cve): CVE-2026-93403 - mmpstrucdata: support custom SD
+    containers   Upstream:
+    https://github.com/rsyslog/rsyslog/pull/6991.patch
 
  -- deepin-ci-robot <packages@deepin.org>  Wed, 23 Sep 2026 15:47:04 +0800
 
