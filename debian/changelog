@@ -1,7 +1,7 @@
 rsyslog (8.2406.0-1deepin9) unstable; urgency=medium
 
-  * fix(cve): CVE-2026-93402 (unknown) - imdtls: reject clients that
-    fail peer verification   Upstream:
+  * fix(cve): CVE-2026-93402 (GHSA-8v8w-f8wf-475j) - imdtls: reject
+    clients that fail peer verification   Upstream:
     https://github.com/rsyslog/rsyslog/commit/ef9f77d709640ceb3d5e781180
     81a291f9e373c5,https://github.com/rsyslog/rsyslog/commit/7847bd5392c
     b018646afc8f267aedfb5d51df1f9
@@ -20,25 +20,26 @@ rsyslog (8.2406.0-1deepin9) unstable; urgency=medium
   * fix(cve): CVE-2026-129829 (medium) - imuxsock: bound system
     timestamp rewrite to parsed input   Upstream:
     https://github.com/rsyslog/rsyslog/commit/02c74f59737094e7ecc55f7df8
-    d64d197538fe5b,https://github.com/rsyslog/rsyslog/commit/fc9a1e91dca
-    078ac809a766744df0991925a990e,https://github.com/rsyslog/rsyslog/com
+    d64d197538fe5b,https://github.com/rsyslog/rsyslog/commit/fc9a1e91d8b
+    ba76faf7a4349dc3b1cda0e47254f,https://github.com/rsyslog/rsyslog/com
     mit/3e55c09d60d93a31516496567471f23ff810087c
   * fix(cve): CVE-2026-146719 (medium) - imuxsock: close received
     SCM_RIGHTS descriptors   Upstream:
     https://github.com/rsyslog/rsyslog/commit/ddbb1a84a547f08814d694e1e7
     5fd7d775df25f4,https://github.com/rsyslog/rsyslog/commit/ad041696252
     e70f4ef96141219aebdbfc4baf222
-  * fix(cve): CVE-2026-129835 (unknown) - imdtls: harden permittedpeer
-    verification for DTLS clients   Upstream:
+  * fix(cve): CVE-2026-129836 (GHSA-4chq-f2r9-5jp8) - imdtls: harden
+    permittedpeer verification for DTLS clients   Upstream:
     https://github.com/rsyslog/rsyslog/pull/8022
-  * fix(cve): CVE-2026-93404 (unknown) - omclickhouse: require
-    backslash-aware SQL templates   Upstream:
+  * fix(cve): CVE-2026-93404 (GHSA-8rx7-ww92-p4vr) - omclickhouse:
+    require backslash-aware SQL templates   Upstream:
     https://github.com/rsyslog/rsyslog/commit/762b6b068137dc9265aec6331c
     af3e9c50273eff
-  * fix(cve): CVE-2026-129831 (unknown) - imuxsock: bound PRI digit
-    accumulation (CVE-2026-129831)   Upstream:
+  * fix(cve): imuxsock: bound PRI digit accumulation (CVE pending)
+    Upstream:
     https://github.com/rsyslog/rsyslog/commit/c0e524c501a4c6e536807596a8
-    7848be163fba7b
+    7848be163fba7b,https://github.com/rsyslog/rsyslog/commit/ce64d91470
+    eefb945e7ce56efefdf043e3ee2a73
   * fix(cve): CVE-2026-129838 (low) - imuxsock: escape plain trusted
     annotations   Upstream:
     https://github.com/rsyslog/rsyslog/commit/b78142961aa7204b1ac49cd406
@@ -52,9 +53,10 @@ rsyslog (8.2406.0-1deepin9) unstable; urgency=medium
     https://github.com/rsyslog/rsyslog/commit/3af31bcda96a588bdbd8db4381
     49b852103490fe
   * fix(cve): CVE-2026-146724 (low) - imklog: escape control characters
-    in kernel messages   Upstream:
+    in kernel messages, drop messages when sanitizing fails   Upstream:
     https://github.com/rsyslog/rsyslog/commit/4e49fc9a94f5cf41d1a3069bdf
-    26a57d215d5e51
+    26a57d215d5e51,https://github.com/rsyslog/rsyslog/commit/b0a7220402b
+    93d05c2fa343e7c4481e398ce4bb5
   * fix(cve): CVE-2026-129833 (high) - mmanon: reject overlong embedded
     IPv4 address groups   Upstream:
     https://github.com/rsyslog/rsyslog/commit/4d9c2e6130505c2f938188d3f8

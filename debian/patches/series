@@ -11,9 +11,9 @@ CVE-2026-132145.patch
 CVE-2026-129832.patch
 CVE-2026-129829.patch
 CVE-2026-146719.patch
-CVE-2026-129835.patch
+CVE-2026-129836.patch
 CVE-2026-93404.patch
-CVE-2026-129831.patch
+imuxsock-bound-pri-digit-accumulation.patch
 CVE-2026-129838.patch
 CVE-2026-146722.patch
 CVE-2026-146723.patch
