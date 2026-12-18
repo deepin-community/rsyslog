@@ -17,14 +17,14 @@ rsyslog (8.2406.0-1deepin9) unstable; urgency=medium
     underwrite   Upstream:
     https://github.com/rsyslog/rsyslog/commit/4922c251bdcff06e55033d48a3
     2f0267dfc40f8e.patch
-  * fix(cve): CVE-2026-129829 (medium) - imuxsock: bound system
-    timestamp rewrite to parsed input   Upstream:
+  * fix(cve): CVE-2026-129829, CVE-2026-129830 (medium) - imuxsock:
+    bound system timestamp rewrite to parsed input   Upstream:
     https://github.com/rsyslog/rsyslog/commit/02c74f59737094e7ecc55f7df8
     d64d197538fe5b,https://github.com/rsyslog/rsyslog/commit/fc9a1e91d8b
     ba76faf7a4349dc3b1cda0e47254f,https://github.com/rsyslog/rsyslog/com
     mit/3e55c09d60d93a31516496567471f23ff810087c
-  * fix(cve): CVE-2026-146719 (medium) - imuxsock: close received
-    SCM_RIGHTS descriptors   Upstream:
+  * fix(cve): CVE-2026-146719, CVE-2026-146720 (medium) - imuxsock:
+    close received SCM_RIGHTS descriptors   Upstream:
     https://github.com/rsyslog/rsyslog/commit/ddbb1a84a547f08814d694e1e7
     5fd7d775df25f4,https://github.com/rsyslog/rsyslog/commit/ad041696252
     e70f4ef96141219aebdbfc4baf222
