@@ -28,8 +28,9 @@ rsyslog (8.2406.0-1deepin9) unstable; urgency=medium
     https://github.com/rsyslog/rsyslog/commit/ddbb1a84a547f08814d694e1e7
     5fd7d775df25f4,https://github.com/rsyslog/rsyslog/commit/ad041696252
     e70f4ef96141219aebdbfc4baf222
-  * fix(cve): CVE-2026-129836 (GHSA-4chq-f2r9-5jp8) - imdtls: harden
-    permittedpeer verification for DTLS clients   Upstream:
+  * fix(cve): CVE-2026-129834, CVE-2026-129835, CVE-2026-129836
+    (GHSA-4chq-f2r9-5jp8) - imdtls: harden permittedpeer verification
+    for DTLS clients   Upstream:
     https://github.com/rsyslog/rsyslog/pull/8022
   * fix(cve): CVE-2026-93404 (GHSA-8rx7-ww92-p4vr) - omclickhouse:
     require backslash-aware SQL templates   Upstream:
