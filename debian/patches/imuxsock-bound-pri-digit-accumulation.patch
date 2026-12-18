@@ -1,0 +1,95 @@
+Description: imuxsock: bound PRI digit accumulation (CVE pending) - Bound imuxsock PRI digit accumulation to the three digits accepted by its syntax check while still consuming all digits. Longer numeric fields follow existing invalid-PRI handling without unnecessary signed arithmetic.
+Author: Rainer Gerhards <rgerhards@adiscon.com>
+Origin: https://github.com/rsyslog/rsyslog/commit/c0e524c501a4c6e536807596a87848be163fba7b,https://github.com/rsyslog/rsyslog/commit/ce64d91470eefb945e7ce56efefdf043e3ee2a73
+Last-Update: 2026-12-18
+---
+diff --git a/plugins/imuxsock/imuxsock.c b/plugins/imuxsock/imuxsock.c
+--- a/plugins/imuxsock/imuxsock.c
++++ b/plugins/imuxsock/imuxsock.c
+@@ -826,6 +826,7 @@ SubmitMsg(uchar *pRcv, int lenRcv, lstn_
+ 	int i;
+ 	uchar *parse;
+ 	syslog_pri_t pri;
++	int priDigitCount;
+ 	uchar bufParseTAG[CONF_TAG_MAXSIZE];
+ 	struct syslogTime st;
+ 	time_t tt;
+@@ -848,10 +849,12 @@ SubmitMsg(uchar *pRcv, int lenRcv, lstn_
+ 
+ 	parse++;
+ 	pri = 0;
++	priDigitCount = 0;
+ 	while(offs < lenMsg && isdigit(*parse)) {
+-		pri = pri * 10 + *parse - '0';
++		if(priDigitCount < 3) pri = pri * 10 + *parse - '0';
+ 		++parse;
+ 		++offs;
++		++priDigitCount;
+ 	}
+ 
+ 	findRatelimiter(pLstn, cred, &ratelimiter); /* ignore error, better so than others... */
+diff --git a/tests/Makefile.am b/tests/Makefile.am
+--- a/tests/Makefile.am
++++ b/tests/Makefile.am
+@@ -386,6 +386,7 @@ TESTS +=  \
+ 	imuxsock_traillf_syssock.sh \
+ 	imuxsock_ccmiddle_syssock.sh \
+ 	imuxsock-timestamp-rewrite.sh \
++	imuxsock-pri-digit-limit.sh \
+ 	imuxsock_scm_rights.sh \
+ 	discard-rptdmsg.sh \
+ 	discard-allmark.sh \
+@@ -2864,6 +2865,7 @@ EXTRA_DIST= \
+ 	imklog_permitnonkernelfacility_root.sh \
+ 	imuxsock_ccmiddle_syssock.sh \
+ 	imuxsock_hostname.sh \
++	imuxsock-pri-digit-limit.sh \
+ 	testsuites/mysql-truncate.sql \
+ 	testsuites/mysql-select-msg.sql \
+ 	libdbi-basic.sh \
+diff --git a/tests/imuxsock-pri-digit-limit.sh b/tests/imuxsock-pri-digit-limit.sh
+new file mode 100755
+--- /dev/null
++++ b/tests/imuxsock-pri-digit-limit.sh
+@@ -0,0 +1,41 @@
++#!/usr/bin/env bash
++# SPDX-License-Identifier: Apache-2.0
++# Exercise long numeric PRI input through the real Unix socket receive path.
++# An instrumented build also checks that accumulating PRI digits cannot
++# overflow the integer before the syntax is rejected. A second input uses the
++# default special parser; its exact TAG/body proves invalid PRI scanning still
++# consumes every digit and preserves the established cursor position.
++. "${srcdir:=.}/diag.sh" init
++check_command_available python3
++
++export NUMMESSAGES=2
++export QUEUE_EMPTY_CHECK_FUNC=wait_file_lines
++generate_conf
++add_conf 'module(load="../plugins/imuxsock/.libs/imuxsock" sysSock.use="off")
++input(type="imuxsock" socket="'"$RSYSLOG_DYNNAME"'-pri.sock" useSpecialParser="off")
++input(type="imuxsock" socket="'"$RSYSLOG_DYNNAME"'-special.sock")
++template(name="outfmt" type="string" string="%rawmsg%|%syslogtag%|%msg%\n")
++if $inputname == "imuxsock" then action(type="omfile" file="'"$RSYSLOG_OUT_LOG"'" template="outfmt")'
++startup
++python3 - "$RSYSLOG_DYNNAME-pri.sock" "$RSYSLOG_DYNNAME-special.sock" <<'PY' || error_exit 1
++import socket
++import sys
++
++with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as client:
++    client.connect(sys.argv[1])
++    client.send(("<" + "9" * 100 + ">guard: body").encode("ascii"))
++    client.sendto(b"<9999>guard: body", sys.argv[2])
++PY
++shutdown_when_empty
++wait_shutdown
++python3 - "$RSYSLOG_OUT_LOG" <<'PY' || error_exit 1
++import pathlib
++import sys
++
++actual = pathlib.Path(sys.argv[1]).read_text().splitlines()
++assert len(actual) == 2, actual
++assert "<9999>guard: body|guard:| body" in actual, actual
++long_lines = [line for line in actual if line.startswith("<" + "9" * 100 + ">guard: body|")]
++assert len(long_lines) == 1, actual
++PY
++exit_test
