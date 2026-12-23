@@ -1,3 +1,12 @@
+rsyslog (8.2406.0-1deepin10) unstable; urgency=medium
+
+  * fix(cve): CVE-2026-92709 (high) - omfile: harden dynafile default
+    containment   Upstream:
+    https://github.com/rsyslog/rsyslog/commit/f3aa2ca062c418a8f9f656d5e9
+    69bb06b3676a2a.patch
+
+ -- deepin-ci-robot <packages@deepin.org>  Wed, 23 Dec 2026 10:21:04 +0800
+
 rsyslog (8.2406.0-1deepin9) unstable; urgency=medium
 
   * fix(cve): CVE-2026-93402 (GHSA-8v8w-f8wf-475j) - imdtls: reject
